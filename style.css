@@ -1,0 +1,107 @@
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: Serif, sans-serif;
+    /* Este es el degradado animado */
+    background: linear-gradient(-45deg, #ffdee9, #ffffff, #e0f7fa, #ffd1dc);
+    background-size: 400% 400%;
+    animation: movimientoFondo 15s ease infinite;
+}
+
+@keyframes movimientoFondo {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+h1 {
+  color: #800040;
+}
+
+.botones button {
+  padding: 12px 20px;
+  margin: 10px;
+  font-size: 16px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  background-color: #FFB6C1;
+  color: white;
+}
+
+.botones button:hover {
+  background-color: #ff1493;
+}
+
+#mensaje {
+    transition: opacity 0.5s ease;
+    padding: 20px; /* Te sugiero agregar esto para que el texto no pegue al borde */
+    text-align: center;
+}
+
+/* Estilos para los corazones animados */
+.corazon {
+    position: fixed; /* Esto es clave para que se dispersen por toda la ventana */
+    bottom: -50px;
+    left: 0;
+    font-size: 20px;
+    user-select: none;
+    pointer-events: none;
+    z-index: 9999; /* Para que siempre estén por encima del fondo */
+    animation: subir 4s linear forwards;
+}
+
+@keyframes subir {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        /* Esto los hace subir y giran */
+        transform: translateY(-110vh) rotate(360deg); 
+        opacity: 0;
+    }
+}
+
+/* Estilo para que el botón se vea súper lindo */
+button {
+    background-color: #ff8fa3; /* Un rosa más vibrante para que resalte */
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 30px; /* Bordes bien redondeados */
+    font-size: 18px;
+    font-family: 'fantasy', sans-serif; /* Para que combine con tu título */
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 143, 163, 0.4); /* Sombra suave rosa */
+    transition: all 0.3s ease; /* Para que los cambios sean suaves */
+    outline: none;
+}
+
+/* Efecto cuando pasas el mouse por encima */
+button:hover {
+    transform: scale(1.1); /* Se agranda un poquito */
+    background-color: #ff758c; /* Se oscurece un pelín */
+    box-shadow: 0 6px 20px rgba(255, 143, 163, 0.6);
+}
+
+/* Efecto cuando lo presionas */
+button:active {
+    transform: scale(0.95); /* Se hunde un poquito al tocarlo */
+}
+
+h1 {
+    animation: latido 1.5s infinite;
+    display: inline-block;
+}
+
+@keyframes latido {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
